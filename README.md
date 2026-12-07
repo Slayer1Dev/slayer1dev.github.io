@@ -1,47 +1,45 @@
-# Lucas Barbosa — Portfólio
+# Lucas Gabriel Barbosa — portfolio
 
-Sou analista de ecommerce e desenvolvedor. Construo sistemas para conectar marketplaces, organizar operações e transformar processos em ferramentas.
+Bilingual static portfolio for an e-commerce analyst and AI systems developer. The site includes seven project studies, a local interactive terminal, certifications, and contact links. Portuguese is served at `/` and English at `/en/`.
 
-**[Acesse meu portfólio →](https://slayer1dev.github.io/)**
+## Local validation
 
-## Sobre o projeto
-
-Meu portfólio apresenta minha experiência e meus projetos públicos em uma narrativa por rolagem. A identidade visual combina grafite, verde ácido, tipografia condensada e uma escultura procedural em WebGL.
-
-O agent-board é o projeto em destaque. A demonstração percorre oito capítulos: quadros independentes, seleção de projeto, sessões de IA, compartilhamento de contexto, criação de tarefa, continuidade entre sessões, execução e conclusão.
-
-## Projetos públicos
-
-- **[agent-board](https://github.com/Slayer1Dev/agent-board)** — quadro compartilhado por pessoas e agentes de IA, com MCP, API REST, CLI e histórico com autoria.
-- **[Arquivo Seguro](https://github.com/Slayer1Dev/arquivo-seguro)** — extensão de navegador que alerta sobre extensões disfarçadas em downloads e anexos.
-- **[claude-skills](https://github.com/Slayer1Dev/claude-skills)** — instruções reutilizáveis para organizar o trabalho com agentes de IA.
-
-## Desenvolvimento
-
-HTML, CSS e JavaScript, sem framework ou instalação de dependências. As fontes ficam em `assets/`, acompanhadas das licenças.
-
-Servidor local:
+Use Node.js 22 or later.
 
 ```sh
-python -m http.server 4178
+npm ci
+npm test
+npx playwright install chromium
+npm run test:browser
+npm run preview
 ```
 
-Endereço local: `http://localhost:4178/`.
+Open [the local preview](http://127.0.0.1:4174/). `npm test` builds `dist/` and checks the 16 localized pages, internal links, metadata, and sitemap. The browser checks cover the terminal, language switching, keyboard navigation, reduced motion, responsive widths from 320 to 1440 pixels, and automated accessibility checks. Playwright uses bundled Chromium by default. To use an existing Google Chrome installation, set `PORTFOLIO_TEST_CHANNEL=chrome` for that command.
 
-| Arquivo | Função |
-| --- | --- |
-| `index.html` | Conteúdo e composição |
-| `style.css` | Identidade visual e adaptação de telas |
-| `sculpture.js` | Escultura WebGL e alternativa CSS |
-| `showcase.js` | Narrativa visual do agent-board |
-| `app.js` | Navegação, capítulos e fichas dos projetos |
+## Updating content
 
-## Motion e acessibilidade
+- `src/profile.mjs` contains the public profiles, technologies, and professional information.
+- `src/projects.mjs` contains the localized project summaries, architecture, status, links, and screenshot metadata.
+- `src/certifications.json` stores certifications. Add the name, provider, platform, and ISO completion date. Include a credential URL only when verified.
+- Put project images in `assets/projects/` and record the source and any anonymization here.
 
-Rolagem nativa, layout responsivo e controles para escolher os capítulos. O movimento respeita a preferência do sistema e pode ser reduzido manualmente.
+## GitHub Pages
 
-Os quadros, sessões e tarefas da demonstração são ilustrativos. O site não se conecta a contas, agentes ou dados privados.
+The project targets the root of `slayer1dev.github.io`. Each case study and locale has its own generated HTML, so direct entry and search-engine indexing work without client-side routing. The site has no runtime dependencies or backend. The deployment workflow runs checks for pull requests and publishes only when manually dispatched from `main`.
 
-## Hospedagem
+After reviewing the preview and approving publication:
 
-Publicado no GitHub Pages. Atualizações na branch `main` atualizam o site automaticamente. O arquivo `.nojekyll` mantém os arquivos estáticos sem processamento Jekyll.
+1. Select **GitHub Actions** as the source under **Settings → Pages**.
+2. Merge the reviewed branch into `main`, then manually run **Check and publish Pages** from `main`.
+3. Check the home page, an English project deep link, the sitemap, the social preview, and the linked contact form on the published site.
+
+See [GitHub’s custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## Sources and assets
+
+- Public professional context and stack came from [Lucas’s GitHub profile README](https://github.com/Slayer1Dev/Slayer1Dev) and the previous [portfolio](https://github.com/Slayer1Dev/slayer1dev.github.io). Academic training was confirmed via [Lucas’s LinkedIn profile](https://www.linkedin.com/in/lucas-gabriel-barbosa/).
+- The ForgeOS screenshot was captured from the local demo with synthetic data.
+- The Agent Board screenshot and implementation details are from the [public Agent Board repository](https://github.com/Slayer1Dev/agent-board). The screenshot shows example cards.
+- Vitral and Arquivo Seguro screenshots show the public extensions running in isolated Chromium against fictional fixtures. See [Vitral](https://github.com/Slayer1Dev/Vitral) and [Arquivo Seguro](https://github.com/Slayer1Dev/arquivo-seguro).
+- The illustrations and monogram were created for this redesign. Space Grotesk is locally hosted under its [SIL Open Font License](assets/SpaceGrotesk-OFL.txt).
+- The portfolio code retains its [MIT license](LICENSE).
