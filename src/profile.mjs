@@ -5,6 +5,8 @@ export const profile = {
   contact: 'https://forms.gle/Uc9jnRkfZX61poNP9',
   linkedin: 'https://www.linkedin.com/in/lucas-gabriel-barbosa/',
   site: 'https://slayer1dev.github.io',
+  // Contagem de visitas sem cookies (GoatCounter). Vazio = o site não carrega nada de fora.
+  analytics: { goatcounter: '' },
   stack: ['JavaScript', 'TypeScript', 'Node.js', 'Python', 'SQL'],
   pt: {
     subtitle: 'Desenvolvo sistemas inteligentes, automações e produtos digitais para operações reais.',

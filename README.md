@@ -21,11 +21,12 @@ Open [the local preview](http://127.0.0.1:4174/). `npm test` builds `dist/` and 
 - `src/profile.mjs` contains the public profiles, technologies, and professional information.
 - `src/projects.mjs` contains the localized project summaries, architecture, status, links, and screenshot metadata.
 - `src/certifications.json` stores certifications. Add the name, provider, platform, and ISO completion date. Include a credential URL only when verified.
+- `analytics.goatcounter` in `src/profile.mjs` turns on a cookie-free visit counter ([GoatCounter](https://www.goatcounter.com)). Leave it empty and the site loads nothing from other hosts; set it to the account code (for `https://abc.goatcounter.com`, the code is `abc`) and every page sends one page view.
 - Put project images in `assets/projects/` and record the source and any anonymization here.
 
 ## GitHub Pages
 
-The project targets the root of `slayer1dev.github.io`. Each case study and locale has its own generated HTML, so direct entry and search-engine indexing work without client-side routing. The site has no runtime dependencies or backend. The deployment workflow runs checks for pull requests and publishes only when manually dispatched from `main`.
+The project targets the root of `slayer1dev.github.io`. Each case study and locale has its own generated HTML, so direct entry and search-engine indexing work without client-side routing. The site has no runtime dependencies or backend; the optional visit counter is the only third-party script. The deployment workflow runs checks for pull requests and publishes only when manually dispatched from `main`.
 
 After reviewing the preview and approving publication:
 

@@ -7,6 +7,12 @@ import { profile } from '../src/profile.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = join(root, 'dist');
 const certifications = JSON.parse(await readFile(join(root, 'src/certifications.json'), 'utf8'));
+function analytics() {
+  const code = profile.analytics?.goatcounter;
+  if (!code) return '';
+  if (!/^[a-z0-9-]+$/.test(code)) throw new Error('analytics.goatcounter must be only the GoatCounter code');
+  return `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n`;
+}
 const copy = {
   pt: {
     code: 'pt-BR', social: 'pt_BR', skip: 'Ir para o conteúdo', home: 'Página inicial', navigation: 'Navegação principal',
@@ -110,7 +116,7 @@ function shell(lang, main, id) {
 <link rel="preload" href="/assets/body.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.js"></script>
-</head>
+${analytics()}</head>
 <body>
 ${header(lang, id)}
 <main id="content">${main}</main>

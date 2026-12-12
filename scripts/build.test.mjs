@@ -49,3 +49,13 @@ test('sitemap lists every route and certificate metadata comes from configuratio
   assert.match(html, /datetime="2026-12-07"/);
   assert.match(html, /https:\/\/www\.linkedin\.com\/in\/lucas-gabriel-barbosa\//);
 });
+
+test('visit counter loads only when a GoatCounter code is configured', async () => {
+  const code = profile.analytics?.goatcounter;
+  for (const route of routes) {
+    const html = await read(route + 'index.html');
+    const tags = html.match(/<script[^>]*goatcounter[^>]*><\/script>/g) ?? [];
+    if (code) assert.deepEqual(tags, ['<script data-goatcounter="https://' + code + '.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'], route);
+    else assert.equal(tags.length, 0, route);
+  }
+});
