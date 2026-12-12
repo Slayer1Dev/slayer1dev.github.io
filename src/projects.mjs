@@ -6,27 +6,27 @@ const credits = {
 
 export const projects = [
   {
-    id: 'forge-os',
-    name: 'ForgeOS',
+    id: 'makerflow',
+    name: 'Makerflow',
     stack: ['React', 'TypeScript', 'Node.js', 'SQLite', 'Zod', 'Docker Compose'],
-    screenshot: { file: 'forge-os.webp', width: 1440, height: 980 },
+    screenshot: { file: 'makerflow.png', width: 1440, height: 980 },
     pt: {
       category: 'ERP para makers',
       status: 'MVP em validação',
-      description: 'Pedidos, estoque, caixa e produção 3D no mesmo ambiente.',
+      description: 'Pedidos, estoque, caixa e produção 3D no mesmo ambiente, com as impressoras acompanhadas pela rede.',
       problem: 'Pequenas operações precisam acompanhar materiais, custos e pedidos mesmo quando a produção é sob demanda.',
-      solution: 'O ForgeOS reúne a operação em uma instalação própria. O fluxo conecta produtos e matérias-primas a pedidos, fila de produção, custos de impressão e registros financeiros.',
+      solution: 'O Makerflow reúne a operação em uma instalação própria. O fluxo conecta produtos e matérias-primas a pedidos, fila de produção, custos de impressão e registros financeiros. Impressoras com Klipper e Moonraker aparecem com estado, progresso e temperaturas, lidos pela rede local, somente leitura.',
       flow: ['Operação', 'Aplicação web', 'API Node.js e SQLite'],
-      caption: 'Painel do ForgeOS no modo demo, com dados sintéticos.',
+      caption: 'Impressoras no Makerflow, no modo demo, com dados sintéticos.',
     },
     en: {
       category: 'ERP for makers',
       status: 'MVP in review',
-      description: 'Orders, inventory, cash flow, and 3D production in one workspace.',
+      description: 'Orders, inventory, cash flow, and 3D production in one workspace, with printers monitored over the network.',
       problem: 'Small operations need to keep track of materials, costs, and orders even when they produce on demand.',
-      solution: 'ForgeOS brings these workflows together in a self-hosted installation. It connects products and raw materials to orders, the production queue, print costs, and financial records.',
+      solution: 'Makerflow brings these workflows together in a self-hosted installation. It connects products and raw materials to orders, the production queue, print costs, and financial records. Printers running Klipper and Moonraker report their state, progress, and temperatures over the local network, read-only.',
       flow: ['Operations', 'Web application', 'Node.js API and SQLite'],
-      caption: 'The ForgeOS dashboard in demo mode, showing synthetic data.',
+      caption: 'Printers in Makerflow, in demo mode, showing synthetic data.',
     },
   },
   {

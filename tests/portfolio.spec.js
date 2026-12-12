@@ -45,8 +45,8 @@ test('projects expose direct static routes, preserve locale, and show only publi
   await expect(page.getByRole('heading', { name: 'Architecture overview' })).toBeVisible();
   await page.getByRole('link', { name: 'All projects' }).click();
   await expect(page).toHaveURL('/en/#projetos');
-  await page.getByRole('link', { name: /ForgeOS/ }).click();
-  await expect(page).toHaveURL('/en/projects/forge-os/');
+  await page.getByRole('link', { name: /Makerflow/ }).click();
+  await expect(page).toHaveURL('/en/projects/makerflow/');
   await expect(page.getByRole('main').getByRole('link', { name: 'GitHub' })).toHaveCount(0);
 });
 

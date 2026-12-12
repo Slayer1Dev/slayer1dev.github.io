@@ -38,7 +38,7 @@ See [GitHub’s custom Pages workflow documentation](https://docs.github.com/en/
 ## Sources and assets
 
 - Public professional context and stack came from [Lucas’s GitHub profile README](https://github.com/Slayer1Dev/Slayer1Dev) and the previous [portfolio](https://github.com/Slayer1Dev/slayer1dev.github.io). Academic training was confirmed via [Lucas’s LinkedIn profile](https://www.linkedin.com/in/lucas-gabriel-barbosa/).
-- The ForgeOS screenshot was captured from the local demo with synthetic data.
+- The Makerflow screenshot was captured from the local demo with synthetic data.
 - The Agent Board screenshot and implementation details are from the [public Agent Board repository](https://github.com/Slayer1Dev/agent-board). The screenshot shows example cards.
 - Vitral and Arquivo Seguro screenshots show the public extensions running in isolated Chromium against fictional fixtures. See [Vitral](https://github.com/Slayer1Dev/Vitral) and [Arquivo Seguro](https://github.com/Slayer1Dev/arquivo-seguro).
 - The illustrations and monogram were created for this redesign. Space Grotesk is locally hosted under its [SIL Open Font License](assets/SpaceGrotesk-OFL.txt).

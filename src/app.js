@@ -148,7 +148,7 @@ function ambient(ctx, width, height) {
 }
 
 const artwork = {
-  'forge-os': {
+  'makerflow': {
     faint: '#bc91ff77', bright: '#d2afff',
     paths: [
       [[-88, 32], [0, 67], [88, 32], [0, -3], [-88, 32]], [[-88, 32], [-88, 46], [0, 82], [88, 46], [88, 32]],

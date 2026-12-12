@@ -22,7 +22,7 @@ test('each localized route renders its complete static content, metadata, and wo
     assert.match(html, /hreflang="en-US"/);
     assert.match(html, /hreflang="pt-BR"/);
     assert.match(html, /property="og:image" content="https:\/\/slayer1dev.github.io\/assets\/social\.png"/);
-    assert.doesNotMatch(html, /\[A PREENCHER\]|tailc3ef18|100\.66\.94\.96|barbosaserver|forge-os\.git/i);
+    assert.doesNotMatch(html, /\[A PREENCHER\]|tailc3ef18|100\.66\.94\.96|barbosaserver|forge-os\.git|ForgeOS/i);
 
     for (const [, reference] of html.matchAll(/(?:href|src)="(\/[^"]*|#[^"]*)"/g)) {
       const target = new URL(reference, origin.origin + '/' + route);
