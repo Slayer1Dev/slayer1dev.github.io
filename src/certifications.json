@@ -1,8 +1,30 @@
 [
   {
+    "name": "Intro to Dall-E and GPT Vision",
+    "provider": "Scrimba",
+    "platform": "Coursera",
+    "completed": "2026-12-12",
+    "url": "https://www.coursera.org/account/accomplishments/verify/RJKCLSOU3OPD"
+  },
+  {
+    "name": "Intro to Model Context Protocol (MCP)",
+    "provider": "Scrimba",
+    "platform": "Coursera",
+    "completed": "2026-12-12",
+    "url": "https://www.coursera.org/account/accomplishments/verify/8GKO65I7XVDU"
+  },
+  {
     "name": "Learn AI Agents",
     "provider": "Scrimba",
     "platform": "Coursera",
-    "completed": "2026-12-07"
+    "completed": "2026-12-07",
+    "url": "https://www.coursera.org/account/accomplishments/verify/BNJB8QE2EXIJ"
+  },
+  {
+    "name": "Intro to Claude AI",
+    "provider": "Scrimba",
+    "platform": "Coursera",
+    "completed": "2026-12-02",
+    "url": "https://www.coursera.org/account/accomplishments/verify/SO5JDMU5MRHM"
   }
 ]
