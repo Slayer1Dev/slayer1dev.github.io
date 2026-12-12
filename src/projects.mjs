@@ -149,11 +149,12 @@ export const projects = [
     id: 'arquivo-seguro',
     name: 'Arquivo Seguro',
     github: credits.arquivoSeguro,
-    screenshot: { file: 'arquivo-seguro.png', width: 960, height: 420 },
+    release: credits.arquivoSeguro + '/releases/latest',
+    screenshot: { file: 'arquivo-seguro.png', width: 1040, height: 470 },
     stack: ['JavaScript', 'Manifest V3', 'Chrome Downloads API'],
     pt: {
       category: 'Segurança no navegador',
-      status: 'Código público · v1.1.2',
+      status: 'Código público · v1.2.0',
       description: 'Alertas locais para downloads e anexos com extensões disfarçadas.',
       problem: 'Um nome com extensão dupla pode fazer um programa ou script parecer um documento.',
       solution: 'A extensão para Chrome, Edge e Brave verifica nomes e metadados de downloads e controles de anexo compatíveis. As regras sinalizam padrões suspeitos no navegador, sem abrir o conteúdo.',
@@ -162,7 +163,7 @@ export const projects = [
     },
     en: {
       category: 'Browser security',
-      status: 'Public source · v1.1.2',
+      status: 'Public source · v1.2.0',
       description: 'Local alerts for downloads and attachments with disguised extensions.',
       problem: 'A double extension can make a program or script look like an ordinary document.',
       solution: 'The Chrome, Edge, and Brave extension checks filenames and metadata from downloads and supported attachment controls. Its rules flag suspicious patterns in the browser without opening the file.',
