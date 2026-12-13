@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nightSky, projectArt } from '../src/artwork.mjs';
 import { projects } from '../src/projects.mjs';
 import { profile } from '../src/profile.mjs';
 
@@ -17,6 +18,7 @@ const copy = {
   pt: {
     code: 'pt-BR', social: 'pt_BR', skip: 'Ir para o conteúdo', home: 'Página inicial', navigation: 'Navegação principal',
     projects: 'Projetos', about: 'Sobre', stack: 'Stack', credentials: 'Certificações', contact: 'Contato',
+    pause: 'Pausar animações', resume: 'Retomar animações',
     view: 'Ver projetos', selected: 'Projetos que desenvolvi',
     trajectory: 'Minha trajetória', education: 'Formação', terminal: 'Terminal do portfólio',
     command: 'Comando', execute: 'Executar', suggest: 'Comandos disponíveis', clear: 'Limpar terminal',
@@ -31,6 +33,7 @@ const copy = {
   en: {
     code: 'en-US', social: 'en_US', skip: 'Skip to content', home: 'Home', navigation: 'Main navigation',
     projects: 'Projects', about: 'About', stack: 'Stack', credentials: 'Certifications', contact: 'Contact',
+    pause: 'Pause animations', resume: 'Resume animations',
     view: 'View projects', selected: 'Projects I’ve built',
     trajectory: 'My background', education: 'Education', terminal: 'Portfolio terminal',
     command: 'Command', execute: 'Run', suggest: 'Available commands', clear: 'Clear terminal',
@@ -45,6 +48,8 @@ const copy = {
 };
 
 const icons = {
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+  play: '<path d="M6 4v16l13-8Z"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   up: '<path d="M7 17 17 7M7 7h10v10"/>',
   github: '<path d="M9 19c-4.4 1.3-4.4-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6.2-1.5 6.2-6.6a5 5 0 0 0-1.3-3.5c.1-.3.6-1.7-.2-3.5 0 0-1.1-.4-3.8 1.3a13 13 0 0 0-6.8 0C5.4 1.5 4.3 1.9 4.3 1.9c-.8 1.8-.3 3.2-.2 3.5a5 5 0 0 0-1.3 3.5c0 5.1 3.2 6.3 6.2 6.6a3.4 3.4 0 0 0-1 2.6V22"/>',
@@ -75,6 +80,7 @@ function header(lang, id) {
     <a class="brand" href="${home}" aria-label="lucas.barbosa · ${t.home}">${identity}</a>
     <nav aria-label="${t.navigation}" class="navigation">${sections.map(([anchor, label]) => `<a href="${home}#${anchor}">${label}</a>`).join('')}</nav>
     <div class="top-actions">
+      <button type="button" class="motion" data-motion data-pause="${t.pause}" data-resume="${t.resume}" aria-label="${t.pause}">${icon('pause')}${icon('play')}</button>
       <a class="locale" href="${route(other, id)}" hreflang="${copy[other].code}" lang="${copy[other].code}" aria-label="${other === 'en' ? 'EN · Read in English' : 'PT · Ler em português'}">${icon('globe')}${other === 'en' ? 'EN' : 'PT'}</a>
       <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="mobile-navigation" aria-label="${t.navigation}">${icon('menu')}</button>
     </div>
@@ -167,7 +173,7 @@ function projectGrid(lang) {
         const details = project[lang];
         return `<article class="project-card project-${project.id}">
           <a class="project-link" href="${route(lang, project.id)}">
-            <div class="project-cover" aria-hidden="true"><canvas data-art="${project.id}"></canvas></div>
+            <div class="project-cover" aria-hidden="true">${projectArt(project.id)}</div>
             <div class="project-text"><span class="category">${escape(details.category)}</span>
               <h3>${escape(project.name)}</h3><p>${escape(details.description)}</p>
               <span class="project-status">${escape(details.status)}</span>
@@ -184,7 +190,7 @@ function homePage(lang) {
   const entries = profile[lang];
   return shell(lang, `
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-atmosphere" aria-hidden="true"><canvas data-stars></canvas></div>
+    ${nightSky()}
     <div class="frame hero-inner">
       <div class="hero-intro">
         <p class="hero-name"><span></span>${profile.name}</p>
@@ -222,7 +228,7 @@ function detailPage(lang, project, index) {
   return shell(lang, `<article class="frame case-study">
     <a class="quiet-link back-link" href="${route(lang)}#projetos">${icon('chevron')}${t.all}</a>
     <div class="case-hero project-${project.id}">
-      <div class="case-cover" aria-hidden="true"><canvas data-art="${project.id}"></canvas></div>
+      <div class="case-cover" aria-hidden="true">${projectArt(project.id)}</div>
       <div class="case-intro"><p class="category">${escape(details.category)}</p><h1>${escape(project.name)}</h1>
         <p>${escape(details.description)}</p><span class="project-status">${escape(details.status)}</span>
         ${stack ? tags(stack) : ''}

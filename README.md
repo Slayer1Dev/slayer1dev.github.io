@@ -20,6 +20,7 @@ Open [the local preview](http://127.0.0.1:4174/). `npm test` builds `dist/` and 
 
 - `src/profile.mjs` contains the public profiles, technologies, and professional information.
 - `src/projects.mjs` contains the localized project summaries, architecture, status, links, and screenshot metadata.
+- `src/artwork.mjs` generates the sky and project illustrations as inline SVG. Register new project IDs in `drawings` and set their colors in `src/style.css`. The header motion control pauses animations for the current tab.
 - `src/certifications.json` stores certifications. Add the name, provider, platform, and ISO completion date. Include a credential URL only when verified.
 - `analytics.goatcounter` in `src/profile.mjs` turns on a cookie-free visit counter ([GoatCounter](https://www.goatcounter.com)). Leave it empty and the site loads nothing from other hosts; set it to the account code (for `https://abc.goatcounter.com`, the code is `abc`) and every page sends one page view.
 - Put project images in `assets/projects/` and record the source and any anonymization here.
