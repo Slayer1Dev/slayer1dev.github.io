@@ -1,6 +1,6 @@
 # Lucas Gabriel Barbosa — portfolio
 
-Bilingual static portfolio for an e-commerce analyst and AI systems developer. The site includes seven project studies, a local interactive terminal, certifications, and contact links. Portuguese is served at `/` and English at `/en/`.
+Bilingual static portfolio for an e-commerce analyst and AI systems developer. The site includes project case studies, a local interactive terminal, certifications, and contact links. Portuguese is served at `/` and English at `/en/`.
 
 ## Local validation
 
@@ -14,7 +14,7 @@ npm run test:browser
 npm run preview
 ```
 
-Open [the local preview](http://127.0.0.1:4174/). `npm test` builds `dist/` and checks the 16 localized pages, internal links, metadata, and sitemap. The browser checks cover the terminal, language switching, keyboard navigation, reduced motion, responsive widths from 320 to 1440 pixels, and automated accessibility checks. Playwright uses bundled Chromium by default. To use an existing Google Chrome installation, set `PORTFOLIO_TEST_CHANNEL=chrome` for that command.
+Open [the local preview](http://127.0.0.1:4174/). `npm test` builds `dist/` and checks all localized pages, internal links, metadata, and sitemap. The browser checks cover the terminal, language switching, keyboard navigation, reduced motion, responsive widths from 320 to 1440 pixels, and automated accessibility checks. Playwright uses bundled Chromium by default. To use an existing Google Chrome installation, set `PORTFOLIO_TEST_CHANNEL=chrome` for that command.
 
 ## Updating content
 

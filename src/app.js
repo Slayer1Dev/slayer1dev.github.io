@@ -205,7 +205,7 @@ function poster(ctx, width, height, name, hero) {
   if (!drawing) return;
   ctx.save();
   ctx.lineJoin = 'round';
-  const scale = Math.min(width / 230, height / 167) * (hero ? 1.29 : .94);
+  const scale = Math.min(width / 230, height / 167) * (hero ? .98 : .94);
   ctx.translate(width / 2, height / 2);
   const pitch = Math.max(13, scale * 14);
   const gridColor = drawing.faint.slice(0, 7) + '25';

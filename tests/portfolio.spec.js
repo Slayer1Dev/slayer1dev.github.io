@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { projects } from '../src/projects.mjs';
 
 test('terminal handles supported commands, history, clearing, and untrusted input as text', async ({ page }) => {
   const errors = [];
@@ -17,8 +18,14 @@ test('terminal handles supported commands, history, clearing, and untrusted inpu
     await input.press('Enter');
     await expect(log.locator('p').last()).toContainText(expected);
   }
+  await page.getByRole('button', { name: 'projects', exact: true }).click();
+  await expect(log.locator('p').last()).toHaveText(projects.map(({ name }) => name).join('\n'));
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('projects');
   await input.press('ArrowUp');
   await expect(input).toHaveValue('help');
+  await input.press('ArrowDown');
+  await expect(input).toHaveValue('projects');
   await input.press('ArrowDown');
   await expect(input).toHaveValue('');
   await input.fill('<em>literal</em>');
@@ -33,7 +40,7 @@ test('terminal handles supported commands, history, clearing, and untrusted inpu
 
 test('projects expose direct static routes, preserve locale, and show only public links', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.project-card')).toHaveCount(6);
+  await expect(page.locator('.project-card h3')).toHaveText(projects.map(({ name }) => name));
   await page.getByRole('link', { name: /Agent Board/ }).click();
   await expect(page).toHaveURL('/projects/agent-board/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Agent Board');

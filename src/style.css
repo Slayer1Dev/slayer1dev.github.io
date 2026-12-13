@@ -494,7 +494,7 @@ input {
 }
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .project-card {
@@ -508,9 +508,6 @@ input {
 .project-card:focus-within {
   border-color: #795ba9;
   background: #181123;
-}
-.project-card:first-child {
-  grid-column: span 2;
 }
 .project-link {
   display: flex;
@@ -554,7 +551,7 @@ input {
   font-size: 13px;
   line-height: 1.46;
   margin-bottom: 13px;
-  max-width: 34ch;
+  max-width: 52ch;
 }
 .project-arrow {
   position: absolute;
@@ -801,7 +798,7 @@ input {
 .case-cover {
   overflow: hidden;
   position: absolute;
-  inset: 0 0 0 45%;
+  inset: 0 0 0 56%;
   z-index: -1;
   pointer-events: none;
   opacity: 0.88;
@@ -810,11 +807,11 @@ input {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #100d17 0%, #100d1700 33%);
+  background: linear-gradient(90deg, #100d17, transparent 26%);
 }
 .case-intro {
   padding: 32px;
-  max-width: min(75%, 710px);
+  max-width: 59%;
 }
 .case-intro h1 {
   font-size: clamp(46px, 8vw, 92px);
@@ -914,18 +911,6 @@ input {
     min-height: 505px;
     gap: 25px;
   }
-  .project-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .project-card:first-child,
-  .project-card:nth-child(5),
-  .project-card:nth-child(7) {
-    grid-column: span 1;
-  }
-  .project-card:first-child,
-  .project-card:nth-child(7) {
-    grid-column: span 2;
-  }
 }
 @media (max-width: 760px) {
   :root {
@@ -967,13 +952,6 @@ input {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .project-card:first-child,
-  .project-card:nth-child(7) {
-    grid-column: span 1;
-  }
-  .project-card:first-child {
-    grid-column: span 2;
-  }
   .project-cover {
     height: 94px;
   }
@@ -1006,7 +984,16 @@ input {
   .contact-panel {
     padding: 19px;
   }
+  .case-cover {
+    position: relative;
+    inset: auto;
+    height: 132px;
+  }
+  .case-cover::after {
+    background: linear-gradient(0deg, #100d17, transparent 24%);
+  }
   .case-intro {
+    max-width: 100%;
     padding: 22px;
   }
 }
@@ -1028,17 +1015,20 @@ input {
     min-height: 128px;
     max-height: 128px;
   }
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .project-text h3 {
-    font-size: 19px;
+    font-size: 22px;
   }
   .project-text {
-    padding-inline: 10px;
+    padding: 16px;
   }
   .project-cover {
-    height: 82px;
+    height: 120px;
   }
-  .project-status {
-    font-size: 9px;
+  .project-text p {
+    font-size: 14px;
   }
   .profile-grid,
   .case-content {
@@ -1058,12 +1048,7 @@ input {
   .case-hero {
     min-height: 285px;
   }
-  .case-cover {
-    inset: 0 0 0 26%;
-    opacity: 0.6;
-  }
   .case-intro {
-    max-width: 100%;
     padding: 16px;
   }
   .architecture {
