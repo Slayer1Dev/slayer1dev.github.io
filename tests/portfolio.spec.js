@@ -72,10 +72,27 @@ test('mobile keyboard menu and motion preference work and axe reports no WCAG AA
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(menu).toBeFocused();
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+  await expect(page.locator('.hero-intro h1')).toHaveCSS('animation-name', 'none');
+  await page.locator('.project-card').last().scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 
   for (const path of ['/', '/en/projects/agent-board/']) {
     await page.goto(path);
     const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(audit.violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual([]);
   }
+});
+
+test('project summaries and architecture stay readable without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  for (const prefix of ['/', '/en/']) {
+    await page.goto(prefix);
+    await expect(page.locator('.hero-summary')).toBeVisible();
+    await expect(page.locator('.project-card').last()).toBeVisible();
+    await page.locator('.project-triade-nexus a').click();
+    await expect(page.locator('.architecture li')).toHaveCount(3);
+    await expect(page.locator('.architecture li').last()).toBeVisible();
+    await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+  }
+  await page.close();
 });

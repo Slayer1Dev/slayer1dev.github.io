@@ -246,3 +246,17 @@ const observer = new ResizeObserver((entries) => {
   }
 });
 canvases.forEach((canvas) => observer.observe(canvas));
+
+// Enhance only items that enter the viewport. The static page is always readable.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const reveal = new IntersectionObserver((entries) => {
+    let order = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      target.style.setProperty('--delay', Math.min(order++, 3) * 65 + 'ms');
+      target.classList.add('in-view');
+    }
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.project-card, .architecture').forEach((item) => reveal.observe(item));
+}
