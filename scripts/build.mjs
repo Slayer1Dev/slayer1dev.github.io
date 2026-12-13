@@ -17,7 +17,7 @@ function analytics() {
 const copy = {
   pt: {
     code: 'pt-BR', social: 'pt_BR', skip: 'Ir para o conteúdo', home: 'Página inicial', navigation: 'Navegação principal',
-    projects: 'Projetos', about: 'Sobre', stack: 'Stack', credentials: 'Certificações', contact: 'Contato',
+    projects: 'Projetos', about: 'Sobre', stack: 'Competências', credentials: 'Certificações', contact: 'Contato',
     pause: 'Pausar animações', resume: 'Retomar animações',
     view: 'Ver projetos', selected: 'Projetos que desenvolvi',
     trajectory: 'Minha trajetória', education: 'Formação', terminal: 'Terminal do portfólio',
@@ -32,7 +32,7 @@ const copy = {
   },
   en: {
     code: 'en-US', social: 'en_US', skip: 'Skip to content', home: 'Home', navigation: 'Main navigation',
-    projects: 'Projects', about: 'About', stack: 'Stack', credentials: 'Certifications', contact: 'Contact',
+    projects: 'Projects', about: 'About', stack: 'Skills', credentials: 'Certifications', contact: 'Contact',
     pause: 'Pause animations', resume: 'Resume animations',
     view: 'View projects', selected: 'Projects I’ve built',
     trajectory: 'My background', education: 'Education', terminal: 'Portfolio terminal',
@@ -140,7 +140,7 @@ function terminal(lang) {
   const t = copy[lang];
   const responses = {
     whoami: `${profile.name}\n${profile.role}`,
-    skills: profile.stack.join(' · '),
+    skills: profile[lang].skills.map(([area, items]) => [area, ...items].join(' · ')).join('\n'),
     projects: projects.map((project) => project.name).join('\n'),
     certifications: certifications.map((item) => `${item.name} · ${item.provider} / ${item.platform}`).join('\n'),
     help: t.available,
@@ -204,8 +204,9 @@ function homePage(lang) {
   </section>
   ${projectGrid(lang)}
   <div class="frame section profile-grid">
-    <section class="panel about-panel" id="sobre"><div class="panel-icon">${icon('layers')}</div><h2>${t.about}</h2><p>${escape(entries.bio)}</p></section>
-    <section class="panel stack-panel" id="stack"><div class="panel-icon">${icon('terminal')}</div><h2>${t.stack}</h2>${tags(profile.stack)}</section>
+    <section class="panel about-panel" id="sobre"><div class="panel-icon">${icon('layers')}</div><h2>${t.about}</h2>${entries.bio.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}</section>
+    <section class="panel stack-panel" id="stack"><div class="panel-icon">${icon('terminal')}</div><h2>${t.stack}</h2>
+      ${entries.skills.map(([area, items]) => `<h3>${escape(area)}</h3>${tags(items)}`).join('')}</section>
     <section class="panel track-panel"><h2>${t.trajectory}</h2><ol class="track">${entries.track.map(([title, body]) => `<li><h3>${escape(title)}</h3><p>${escape(body)}</p></li>`).join('')}</ol></section>
     ${entries.education.length ? `<section class="panel education-panel"><h2>${t.education}</h2><ul class="education">${entries.education.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>` : ''}
     <section class="panel credential-panel" id="certificacoes"><div class="panel-icon">${icon('award')}</div><h2>${t.credentials}</h2>

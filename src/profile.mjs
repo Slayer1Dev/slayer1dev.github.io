@@ -9,23 +9,43 @@ export const profile = {
   analytics: { goatcounter: '' },
   stack: ['JavaScript', 'TypeScript', 'Node.js', 'Python', 'SQL'],
   pt: {
-    subtitle: 'Desenvolvo ferramentas para acompanhar pedidos, calcular custos de impressão 3D e trabalhar com IA no meu PC.',
-    bio: 'Trabalho com e-commerce. Quando um pedido chega, o sistema que desenvolvi registra a venda e imprime a etiqueta de envio. Também desenvolvo ferramentas para organizar a produção de peças em 3D e dividir tarefas com agentes de IA.',
-    track: [
-      ['E-commerce', 'Integrei APIs de marketplaces para acompanhar pedidos, estoque e anúncios.'],
-      ['Impressão 3D', 'Criei uma ferramenta para calcular o custo das peças. No Makerflow, reuni pedidos, materiais e fila de produção.'],
-      ['IA no meu PC', 'Uso um quadro compartilhado para dividir tarefas com agentes de código. Com o Tríade Nexus, também posso fazer pedidos por voz.'],
+    subtitle: 'Analiso preços, anúncios e vendas em marketplaces. Também desenvolvo ferramentas para calcular margens e automatizar pedidos.',
+    bio: [
+      'Comecei no varejo, atendendo clientes pessoalmente. Quando passei a vender online, organizei kits de acessórios por modelo de veículo para que o cliente pudesse conferir, já no anúncio, se as peças serviam no carro dele.',
+      'Hoje sou analista de e-commerce e curso Ciências Econômicas. Aprendi a programar por conta própria para resolver problemas do trabalho, como calcular quanto sobra de uma venda depois do frete, das comissões e dos anúncios.',
+      'Nos meus projetos, defino as regras, trabalho com agentes de IA para escrever o código e testo o resultado. No Tríade Nexus, por exemplo, comparo modelos que rodam no meu PC e avalio como respondem a comandos de voz.',
     ],
-    education: ['Fiz o curso técnico em Administração na Etec.', 'Curso Ciências Econômicas na Cruzeiro do Sul Virtual.'],
+    skills: [
+      ['Marketplaces', ['Mercado Livre', 'Shopee', 'Catálogo', 'Precificação']],
+      ['Análise comercial', ['Excel', 'Google Sheets', 'Margem', 'Conversão', 'ROAS']],
+      ['Desenvolvimento e IA', ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'APIs', 'MCP']],
+    ],
+    track: [
+      ['Vendas no varejo', 'Atendia clientes, apresentava produtos e ajudava cada pessoa a escolher o que atendia à sua necessidade.'],
+      ['2024 · Entrada no e-commerce', 'Passei a cuidar de catálogos, anúncios, pedidos e pós-venda no Mercado Livre, na Shopee e no Magalu.'],
+      ['2025 · Da operação à análise', 'Trabalhei com faturamento e conciliação de pagamentos. Como analista, passei a acompanhar vendas por produto e a revisar preços.'],
+      ['2026 · Estratégia e conteúdo', 'Analiso a concorrência e o retorno da publicidade. Também produzo imagens e vídeos com IA e confiro cada peça com as referências do produto.'],
+    ],
+    education: ['Técnico em Administração pela Etec de Mairiporã, concluído em 2020.', 'Bacharelado em Ciências Econômicas na Cruzeiro do Sul Virtual, em andamento desde 2026.'],
   },
   en: {
-    subtitle: 'I build tools to track orders, calculate 3D printing costs and run AI on my own PC.',
-    bio: 'I work in e-commerce. When an order comes in, the software I built records the sale and prints the shipping label. I also build tools to manage 3D printing and share tasks with AI agents.',
-    track: [
-      ['E-commerce', 'I integrated marketplace APIs to track orders, inventory and listings.'],
-      ['3D printing', 'I built a tool to calculate the cost of each print. In Makerflow, I brought orders, materials and the print queue together.'],
-      ['Local AI', 'I use a shared board to split tasks with coding agents. With Tríade Nexus, I can also make requests by voice.'],
+    subtitle: 'I analyze pricing, listings and sales across online marketplaces. I also build tools to calculate margins and automate order processing.',
+    bio: [
+      'I started in retail, helping customers in person. When I moved into e-commerce, I organized accessory kits by vehicle model so shoppers could tell from the listing whether the parts would fit their car.',
+      'Today I work as an e-commerce analyst and study Economics. I taught myself to code to solve problems I ran into at work, like figuring out how much of a sale is left after shipping, marketplace fees and advertising.',
+      'For my own projects, I define the rules, work with AI agents to write the code and test the results. For Tríade Nexus, for example, I compare models that run on my PC and test how they respond to voice commands.',
     ],
-    education: ['I earned a technical qualification in Business Administration at Etec.', 'I’m studying Economics at Cruzeiro do Sul Virtual.'],
+    skills: [
+      ['Marketplaces', ['Mercado Livre', 'Shopee', 'Catalog management', 'Pricing']],
+      ['Sales analysis', ['Excel', 'Google Sheets', 'Margins', 'Conversion', 'ROAS']],
+      ['Software and AI', ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'APIs', 'MCP']],
+    ],
+    track: [
+      ['Retail sales', 'I worked directly with customers, explaining product features and helping them choose what suited their needs.'],
+      ['2024 · Moving into e-commerce', 'I managed catalogs, listings, orders and after-sales support on Mercado Livre, Shopee and Magalu.'],
+      ['2025 · From operations to analysis', 'I handled invoicing and payment reconciliation. As an analyst, I began tracking sales by product and reviewing prices.'],
+      ['2026 · Strategy and content', 'I track competitors and return on ad spend. I also create product images and videos with AI and check them against the original product references.'],
+    ],
+    education: ['Technical qualification in Business Administration from Etec de Mairiporã, completed in 2020.', 'I’ve been studying for a bachelor’s degree in Economics at Cruzeiro do Sul Virtual since 2026.'],
   },
 };

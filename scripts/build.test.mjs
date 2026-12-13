@@ -59,3 +59,12 @@ test('visit counter loads only when a GoatCounter code is configured', async () 
     else assert.equal(tags.length, 0, route);
   }
 });
+
+test('both profiles include every paragraph, skill group and career step', async () => {
+  for (const [lang, path] of [['pt', 'index.html'], ['en', 'en/index.html']]) {
+    const html = await read(path);
+    const { bio, skills, track } = profile[lang];
+    for (const text of bio) assert.ok(html.includes('<p>' + text + '</p>'));
+    for (const [title] of [...skills, ...track]) assert.ok(html.includes('<h3>' + title + '</h3>'));
+  }
+});
