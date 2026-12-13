@@ -33,7 +33,7 @@ test('terminal handles supported commands, history, clearing, and untrusted inpu
 
 test('projects expose direct static routes, preserve locale, and show only public links', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.project-card')).toHaveCount(7);
+  await expect(page.locator('.project-card')).toHaveCount(6);
   await page.getByRole('link', { name: /Agent Board/ }).click();
   await expect(page).toHaveURL('/projects/agent-board/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Agent Board');
@@ -53,7 +53,7 @@ test('projects expose direct static routes, preserve locale, and show only publi
 test('desktop, tablet, and narrow mobile content fit in both languages', async ({ page }) => {
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 920 });
-    for (const path of ['/', '/en/', '/projects/mercado-insights/', '/en/projects/mercado-insights/']) {
+    for (const path of ['/', '/en/', '/projects/makerflow/', '/en/projects/makerflow/', '/projects/triade-nexus/', '/en/projects/triade-nexus/']) {
       await page.goto(path);
       await expect.poll(() => page.locator('html').evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
     }
