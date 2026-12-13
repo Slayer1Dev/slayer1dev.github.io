@@ -82,20 +82,38 @@ function makerflow() {
 }
 
 function triade() {
-  const colors = ['#d3a2ff', '#60ffe6', '#85baff'];
-  return `<g stroke="url(#triade-nexus-ink)">
-    <circle r="90" opacity=".38" stroke-dasharray="2 6"/>
-    <circle r="77" opacity=".3"/>
-    ${repeat(3, i => rotate(i * 60, '<ellipse rx="121" ry="38" opacity=".58"/>'))}
-    <g class="spin satellites">
-      ${colors.map((color, i) => rotate(i * 120,
-        `<circle cy="-90" r="3.6" class="glow" fill="${color}" stroke="none"/>`)).join('')}
-    </g>
-    <path d="M0-75 68 44H-68Z" fill="url(#triade-nexus-glass)" stroke-width="2.8"/>
-    <path d="M0-54 51 33H-51Z" fill="#141535" stroke-width="1.5"/>
-    ${colors.map((color, i) => `<circle cx="${[0,68,-68][i]}" cy="${i ? 44 : -75}" r="6" fill="${color}" stroke="#fff" class="glow"/>`).join('')}
-    <g transform="translate(0 7)">${bars([9,18,34,16,43,26,12], 8, 4)}</g>
-  </g>`;
+  // Três faixas de luz em torno do símbolo fixo do assistente.
+  const colors = ['#59f9ff', '#788aff', '#ce8aff'];
+  const ribbon = 'M-84 0 C-84 -54 -29 -94 21 -81 C62 -70 76 -20 51 16 C42 -29 21 -51 -12 -52 C-47 -54 -72 -32 -84 0Z';
+  return `<defs>
+    <radialGradient id="nexus-field">
+      <stop stop-color="#365ca9"/><stop offset=".29" stop-color="#0a1739"/>
+      <stop offset=".62" stop-color="#202779"/><stop offset=".74" stop-color="#4759e6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#4649dc" stop-opacity="0"/>
+    </radialGradient>
+    ${colors.map((color, i) => `<linearGradient id="nx-band-${i}" x2=".9" y2=".5">
+      <stop stop-color="${color}" stop-opacity="0"/><stop offset=".55" stop-color="${color}" stop-opacity=".86"/>
+      <stop offset=".88" stop-color="#edfcff"/><stop offset="1" stop-color="${color}" stop-opacity=".2"/>
+    </linearGradient>`).join('')}
+    <path id="nx-ribbon" d="${ribbon}"/>
+  </defs>
+  <circle r="118" fill="url(#nexus-field)"/>
+  <g class="spin reverse" stroke="#81bdff">
+    <circle r="108" opacity=".56" stroke-dasharray="1 6.07" stroke-width="2"/>
+    <circle r="99" opacity=".8" stroke-dasharray="53 5 9 140" />
+  </g>
+  <g class="spin nx-bands">
+    ${colors.map((color, i) => rotate(i * 120, `
+      <use href="#nx-ribbon" fill="url(#nx-band-${i})" opacity=".82"/>
+      ${repeat(9, j=>`<use href="#nx-ribbon" transform="rotate(${j * 3}) scale(${1.055 - j*.033})"
+        stroke="${color}" stroke-width="1" opacity="${j===0 ? .98 : .46}"/>`)}
+      <circle cx="21" cy="-81" r="2.6" fill="white" class="glow"/>`)).join('')}
+  </g>
+  <g class="spin reverse satellites">
+    ${colors.map((color,i)=>rotate(i*120, `<circle cy="-108" r="3.2" fill="${color}" class="glow"/>`)).join('')}
+  </g>
+  <path d="M0 -33 L30 20 H-30 Z" stroke="#d8faff" stroke-width="3.4" class="glow"/>
+  <circle r="5" fill="#a8fcff" class="glow"/>`;
 }
 
 function bars(heights, pitch, width) {

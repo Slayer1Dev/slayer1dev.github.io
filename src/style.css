@@ -734,14 +734,15 @@ input {
   color: var(--soft);
   margin-top: 10px;
 }
-.about-panel, .track-panel, .education-panel {
-  grid-column: span 7;
-}
-.stack-panel, .credential-panel {
-  grid-column: span 5;
-}
-.profile-grid:has(.education-panel) .credential-panel {
-  grid-area: 2 / 8 / 4 / -1;
+.about-panel, .track-panel, .education-panel { grid-column: 1 / 8; }
+.stack-panel { grid-area: 1 / 8 / 3 / -1; }
+.education-panel { grid-row: 2; }
+.credential-panel { grid-area: 3 / 8 / 4 / -1; }
+@media (min-width: 1000px) {
+  .profile-grid .stack-panel h3 { margin-top: 26px; }
+  .profile-grid .stack-panel .tags { margin-top: 10px; }
+  .track-panel .track li { margin-top: 24px; }
+  .track-panel .track p { margin-top: 6px; font-size: 15px; }
 }
 .stack-panel h3 {
   margin-top: 17px;
@@ -1070,8 +1071,7 @@ input {
   .profile-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .profile-grid .panel,
-  .profile-grid:has(.education-panel) .credential-panel {
+  .profile-grid .panel {
     grid-area: auto / 1 / auto / -1;
   }
   .panel {
@@ -1253,7 +1253,8 @@ input {
   .spin { animation: orbit 34s linear infinite; }
   .reverse { animation: orbit 45s linear infinite reverse; }
   .satellite { animation-duration: 19s; }
-  .satellites { animation-duration: 10s; }
+  .satellites { animation-duration: 13s; }
+  .nx-bands { animation-duration: 16s; }
   .drift-0, .drift-1, .dust { animation: drift 7s ease-in-out infinite alternate; }
   .drift-1 { animation-direction: alternate-reverse; animation-duration: 5s; }
   .dust { animation-duration: 12s; }
