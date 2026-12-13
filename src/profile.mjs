@@ -9,21 +9,23 @@ export const profile = {
   analytics: { goatcounter: '' },
   stack: ['JavaScript', 'TypeScript', 'Node.js', 'Python', 'SQL'],
   pt: {
-    subtitle: 'Desenvolvo sistemas inteligentes, automações e produtos digitais para operações reais.',
-    bio: 'Atuo na interseção entre e-commerce, desenvolvimento full-stack e inteligência artificial aplicada. Construo integrações e automações para marketplaces e exploro como agentes podem compartilhar contexto e dar continuidade ao trabalho.',
+    subtitle: 'Desenvolvo ferramentas para acompanhar pedidos, calcular custos de impressão 3D e trabalhar com IA no meu PC.',
+    bio: 'Trabalho com e-commerce. Quando um pedido chega, o sistema que desenvolvi registra a venda e imprime a etiqueta de envio. Também desenvolvo ferramentas para organizar a produção de peças em 3D e dividir tarefas com agentes de IA.',
     track: [
-      ['Operação de e-commerce', 'Integrações de marketplaces e ferramentas para acompanhar pedidos, estoque e precificação.'],
-      ['IA aplicada e infraestrutura local', 'Sistemas multiagentes, modelos executados localmente e serviços auto-hospedados para testar fluxos de automação.'],
+      ['E-commerce', 'Integrei APIs de marketplaces para acompanhar pedidos, estoque e anúncios.'],
+      ['Impressão 3D', 'Criei uma ferramenta para calcular o custo das peças. No Makerflow, reuni pedidos, materiais e fila de produção.'],
+      ['IA no meu PC', 'Uso um quadro compartilhado para dividir tarefas com agentes de código. Com o Tríade Nexus, também posso fazer pedidos por voz.'],
     ],
-    education: ['Técnico em Administração — Etec', 'Ciências Econômicas, em andamento — Cruzeiro do Sul Virtual'],
+    education: ['Fiz o curso técnico em Administração na Etec.', 'Curso Ciências Econômicas na Cruzeiro do Sul Virtual.'],
   },
   en: {
-    subtitle: 'Building intelligent systems, automation and digital products for real-world businesses.',
-    bio: 'I work where e-commerce, full-stack development, and applied AI meet. I build marketplace integrations and automations and explore how agents can share context and pick up where other sessions left off.',
+    subtitle: 'I build tools to track orders, calculate 3D printing costs and run AI on my own PC.',
+    bio: 'I work in e-commerce. When an order comes in, the software I built records the sale and prints the shipping label. I also build tools to manage 3D printing and share tasks with AI agents.',
     track: [
-      ['E-commerce operations', 'Marketplace integrations and tools for tracking orders, inventory, and pricing.'],
-      ['Applied AI and local infrastructure', 'Multi-agent systems, locally run models, and self-hosted services for testing automation workflows.'],
+      ['E-commerce', 'I integrated marketplace APIs to track orders, inventory and listings.'],
+      ['3D printing', 'I built a tool to calculate the cost of each print. In Makerflow, I brought orders, materials and the print queue together.'],
+      ['Local AI', 'I use a shared board to split tasks with coding agents. With Tríade Nexus, I can also make requests by voice.'],
     ],
-    education: ['Technical qualification in Business Administration — Etec', 'Economics, in progress — Cruzeiro do Sul Virtual'],
+    education: ['I earned a technical qualification in Business Administration at Etec.', 'I’m studying Economics at Cruzeiro do Sul Virtual.'],
   },
 };
