@@ -494,10 +494,14 @@ input {
 }
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
 }
+.project-card:nth-child(-n+2) {
+  grid-column: span 3;
+}
 .project-card {
+  grid-column: span 2;
   min-width: 0;
   position: relative;
   border: 1px solid var(--line);
@@ -602,9 +606,6 @@ input {
 }
 .project-vitral {
   --project: #9c599d;
-}
-.project-ai-homelab {
-  --project: #5862ad;
 }
 .project-arquivo-seguro {
   --project: #8059ab;
@@ -951,6 +952,12 @@ input {
   }
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-card:nth-child(n) {
+    grid-column: auto;
+  }
+  .project-card:first-child {
+    grid-column: 1/-1;
   }
   .project-cover {
     height: 94px;
