@@ -103,3 +103,31 @@ test('project summaries and architecture stay readable without JavaScript', asyn
   }
   await page.close();
 });
+
+test('orbits keep their centers and the motion control pauses all layers across pages', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const orbit = page.locator('.web');
+  await expect.poll(() => orbit.evaluate(el => Math.abs(el.getCTM().b))).toBeGreaterThan(.05);
+  for (const layer of await page.locator('.spin').all()) {
+    const offset = await layer.evaluate(el => {
+      const { e, f } = el.getCTM();
+      const parent = el.parentElement.getCTM();
+      return Math.hypot(e - parent.e, f - parent.f);
+    });
+    expect(offset).toBeLessThan(.01);
+  }
+
+  const running = () => page.evaluate(() =>
+    document.getAnimations().filter(a => a.playState === 'running').length);
+  await page.getByRole('button', { name: 'Pausar animações' }).click();
+  await expect.poll(running).toBe(0);
+  await page.goto('/en/projects/triade-nexus/');
+  await expect.poll(running).toBe(0);
+  await page.getByRole('button', { name: 'Resume animations' }).press('Enter');
+  await expect.poll(running).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(running).toBe(0);
+  await expect(page.locator('.motion')).toBeHidden();
+});
