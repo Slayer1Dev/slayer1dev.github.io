@@ -6,7 +6,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/lucas-gabriel-barbosa/',
   site: 'https://slayer1dev.github.io',
   // Contagem de visitas sem cookies (GoatCounter). Vazio = o site não carrega nada de fora.
-  analytics: { goatcounter: '' },
+  analytics: { goatcounter: 'slayer1dev' },
   stack: ['JavaScript', 'TypeScript', 'Node.js', 'Python', 'SQL'],
   pt: {
     subtitle: 'Analiso preços, anúncios e vendas em marketplaces. Também desenvolvo ferramentas para calcular margens e automatizar pedidos.',
