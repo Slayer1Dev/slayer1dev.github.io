@@ -82,38 +82,39 @@ function makerflow() {
 }
 
 function triade() {
-  // Três faixas de luz em torno do símbolo fixo do assistente.
-  const colors = ['#59f9ff', '#788aff', '#ce8aff'];
-  const ribbon = 'M-84 0 C-84 -54 -29 -94 21 -81 C62 -70 76 -20 51 16 C42 -29 21 -51 -12 -52 C-47 -54 -72 -32 -84 0Z';
+  // Símbolo Névoa do Tríade Nexus: a mesma superfície de pontos do app,
+  // calculada uma vez no build e agrupada em poucos caminhos.
+  const TAU = Math.PI * 2, n = 79, m = 24, r = 104, tilt = .625;
+  const groups = [[], [], []];
+  for (let j = 0; j < m; j++) {
+    const v = j * TAU / m;
+    for (let i = 0; i < n; i++) {
+      const u = TAU * i / n + v * .31;
+      const wave = Math.sin(3 * u);
+      const phase = v + .62 * wave + .22 * Math.cos(2 * u);
+      const front = Math.sin(phase);
+      const bend = .71 + (.29 + wave * .045) * Math.cos(phase) + .048 * Math.sin(4 * u) + .03 * Math.cos(2 * u);
+      const x = bend * Math.cos(u) * r;
+      const y = (bend * Math.sin(u) * tilt + .342 * front + .109 * Math.sin(2 * u) + .045 * wave) * r;
+      const light = .5 + .5 * Math.cos(u * 3 + v);
+      const level = .68 + .19 * front + .13 * light;
+      groups[level > .86 ? 2 : level > .7 ? 1 : 0].push(`M${x.toFixed(1)} ${y.toFixed(1)}h0`);
+    }
+  }
+  const style = [[1.3, .5], [1.6, .75], [2, 1]];
   return `<defs>
-    <radialGradient id="nexus-field">
-      <stop stop-color="#365ca9"/><stop offset=".29" stop-color="#0a1739"/>
-      <stop offset=".62" stop-color="#202779"/><stop offset=".74" stop-color="#4759e6" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#4649dc" stop-opacity="0"/>
-    </radialGradient>
-    ${colors.map((color, i) => `<linearGradient id="nx-band-${i}" x2=".9" y2=".5">
-      <stop stop-color="${color}" stop-opacity="0"/><stop offset=".55" stop-color="${color}" stop-opacity=".86"/>
-      <stop offset=".88" stop-color="#edfcff"/><stop offset="1" stop-color="${color}" stop-opacity=".2"/>
-    </linearGradient>`).join('')}
-    <path id="nx-ribbon" d="${ribbon}"/>
+    <linearGradient id="nx-mist" gradientUnits="userSpaceOnUse" x1="-104" y1="-42" x2="104" y2="42">
+      <stop stop-color="#92ccff"/><stop offset=".4" stop-color="#7cabff"/>
+      <stop offset=".78" stop-color="#b69aff"/><stop offset="1" stop-color="#8fa7ff"/>
+    </linearGradient>
+    <radialGradient id="nx-haze"><stop stop-color="#5a6cff" stop-opacity=".22"/><stop offset="1" stop-color="#5a6cff" stop-opacity="0"/></radialGradient>
   </defs>
-  <circle r="118" fill="url(#nexus-field)"/>
-  <g class="spin reverse" stroke="#81bdff">
-    <circle r="108" opacity=".56" stroke-dasharray="1 6.07" stroke-width="2"/>
-    <circle r="99" opacity=".8" stroke-dasharray="53 5 9 140" />
-  </g>
-  <g class="spin nx-bands">
-    ${colors.map((color, i) => rotate(i * 120, `
-      <use href="#nx-ribbon" fill="url(#nx-band-${i})" opacity=".82"/>
-      ${repeat(9, j=>`<use href="#nx-ribbon" transform="rotate(${j * 3}) scale(${1.055 - j*.033})"
-        stroke="${color}" stroke-width="1" opacity="${j===0 ? .98 : .46}"/>`)}
-      <circle cx="21" cy="-81" r="2.6" fill="white" class="glow"/>`)).join('')}
-  </g>
-  <g class="spin reverse satellites">
-    ${colors.map((color,i)=>rotate(i*120, `<circle cy="-108" r="3.2" fill="${color}" class="glow"/>`)).join('')}
-  </g>
-  <path d="M0 -33 L30 20 H-30 Z" stroke="#d8faff" stroke-width="3.4" class="glow"/>
-  <circle r="5" fill="#a8fcff" class="glow"/>`;
+  <circle r="124" fill="url(#nx-haze)"/>
+  <g transform="rotate(-17.8)">
+    <g class="spin nx-bands" stroke="url(#nx-mist)">
+      ${groups.map((points, k) => `<path d="${points.join('')}" stroke-width="${style[k][0]}" opacity="${style[k][1]}"/>`).join('')}
+    </g>
+  </g>`;
 }
 
 function bars(heights, pitch, width) {
@@ -156,7 +157,22 @@ function arquivo() {
   </g>`;
 }
 
-const drawings = { makerflow, 'triade-nexus': triade, 'agent-board': board, vitral, 'arquivo-seguro': arquivo };
+function pixel() {
+  // Teclado visto de cima, com uma onda de teclas acesas.
+  const lit = new Set(['0-3', '1-2', '1-4', '2-1', '2-5', '3-0', '3-6', '1-3', '2-3', '0-9', '1-8', '2-9', '3-10']);
+  const keys = repeat(4, (row) => repeat(12, (col) => {
+    const on = lit.has(row + '-' + col);
+    return `<rect x="${-96 + col * 16 + (row % 2) * 4}" y="${-34 + row * 18}" width="12" height="13" rx="2.5"
+      fill="${on ? 'var(--accent)' : '#2b2340'}"${on ? ' class="glow"' : ''} opacity="${on ? .95 : .9}"/>`;
+  }));
+  return `<g stroke="url(#pixel-ink)">
+    <rect x="-110" y="-50" width="220" height="104" rx="12" fill="url(#pixel-glass)" stroke-width="2"/>
+    <g stroke="none">${keys}</g>
+    <rect x="-54" y="38" width="108" height="9" rx="3" fill="#2b2340" stroke="none"/>
+  </g>`;
+}
+
+const drawings = { makerflow, 'triade-nexus': triade, 'agent-board': board, vitral, 'arquivo-seguro': arquivo, pixel };
 export function projectArt(id) {
   return `<svg class="drawing" viewBox="-155 -128 310 256" fill="none" stroke-width="1.4"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

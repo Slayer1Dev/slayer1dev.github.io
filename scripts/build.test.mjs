@@ -63,11 +63,11 @@ test('visit counter loads only when a GoatCounter code is configured', async () 
 test('both profiles include every paragraph, skill group and career step', async () => {
   for (const [lang, path] of [['pt', 'index.html'], ['en', 'en/index.html']]) {
     const html = await read(path);
-    const { bio, skills, track } = profile[lang];
-    assert.equal(bio.length, 1);
+    const { bio, skills } = profile[lang];
+    assert.equal(bio.length, 2);
     assert.match(html, /LangGraph \((em estudo|currently learning)\)/);
     assert.doesNotMatch(html.split('id="certificacoes"')[1].split('</section>')[0], /LangGraph/);
     for (const text of bio) assert.ok(html.includes('<p>' + text + '</p>'));
-    for (const [title] of [...skills, ...track]) assert.ok(html.includes('<h3>' + title + '</h3>'));
+    for (const [title] of skills) assert.ok(html.includes('<h3>' + title + '</h3>'));
   }
 });

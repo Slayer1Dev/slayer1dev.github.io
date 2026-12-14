@@ -2,6 +2,7 @@ const credits = {
   agentBoard: 'https://github.com/Slayer1Dev/agent-board',
   vitral: 'https://github.com/Slayer1Dev/Vitral',
   arquivoSeguro: 'https://github.com/Slayer1Dev/arquivo-seguro',
+  pixel: 'https://github.com/Slayer1Dev/pixel-k500f',
 };
 
 export const projects = [
@@ -17,6 +18,12 @@ export const projects = [
       problem: 'Pequenas operações precisam acompanhar materiais, custos e pedidos mesmo quando a produção é sob demanda.',
       solution: 'O Makerflow roda no computador da oficina. Reúne produtos, materiais, pedidos, fila de produção, custos de impressão e caixa. Pela rede local, mostra o estado das impressoras com Klipper e Moonraker, o progresso, as temperaturas e os rolos do CFS, em modo de leitura. Um tour guiado apresenta o sistema com dados fictícios no modo de demonstração.',
       flow: ['Operação', 'Aplicação web', 'API Node.js e SQLite'],
+      inside: [
+        'Instalado na máquina da oficina com Docker Compose; os dados ficam num banco SQLite local.',
+        'A API em Node.js valida os dados com Zod.',
+        'Produtos, materiais, pedidos, fila de produção, custo de impressão e caixa ficam no mesmo lugar.',
+        'As impressoras com Klipper e Moonraker aparecem pela rede local, só em leitura: estado, progresso, temperaturas e rolos do CFS.',
+      ],
       caption: 'Impressoras no Makerflow, no modo demo, com dados sintéticos.',
     },
     en: {
@@ -26,20 +33,33 @@ export const projects = [
       problem: 'Small operations need to keep track of materials, costs, and orders even when they produce on demand.',
       solution: 'Makerflow runs on the workshop computer. It keeps products, materials, orders, the print queue, printing costs and cash flow together. A read-only view shows printer status, progress, temperatures and CFS spools over the local network using Klipper and Moonraker. A guided tour walks you through the demo with sample data.',
       flow: ['Operations', 'Web application', 'Node.js API and SQLite'],
+      inside: [
+        'Runs on the workshop computer with Docker Compose; data stays in a local SQLite database.',
+        'The Node.js API validates data with Zod.',
+        'Products, materials, orders, the print queue, printing costs and cash flow live in one place.',
+        'Klipper and Moonraker printers show up over the local network, read-only: status, progress, temperatures and CFS spools.',
+      ],
       caption: 'Printers in Makerflow, in demo mode, showing synthetic data.',
     },
   },
   {
     id: 'triade-nexus',
     name: 'Tríade Nexus',
-    stack: ['Whisper', 'Qwen', 'LoRA'],
+    stack: ['TypeScript', 'Node.js', 'faster-whisper', 'llama.cpp', 'Qwen', 'LoRA', 'Kokoro', 'SQLite'],
     pt: {
       category: 'Assistente de voz local',
       status: 'Código em preparação para publicação',
       description: 'Converso com o Tríade Nexus no meu PC. Ele responde por voz, lê o quadro compartilhado e registra pedidos de tarefas para Claude e Codex.',
       problem: 'Como manter um assistente de voz no PC sem ocupar a placa de vídeo o tempo todo?',
       solution: 'O assistente dorme para liberar a placa de vídeo e acorda em cerca de 8 segundos. O Whisper transcreve a fala e o Qwen, ajustado com LoRA, roda localmente. Na internet, ele só consulta cotações do Banco Central, a Wikipédia e o Wikidata. Filtra tentativas de injeção de comandos e informa a fonte e a data.',
+      graph: {"lanes":[["Entrada",[["Voz ou texto","Página do Nexus no navegador"],["faster-whisper","Transcreve a fala no próprio PC"]]],["Decisão",[["Classificador local","Separa conversa, consulta e tarefa"]]],["Execução",[["Qwen + LoRA","Conversa, pelo llama.cpp na placa de vídeo"],["Consulta segura","Banco Central, Wikipédia e Wikidata, com fonte e data"],["Agent Board","Lê o quadro e registra pedidos para Claude e Codex"],["Memória","Preferências e contexto em SQLite"]]],["Saída",[["Kokoro","Responde por voz"]]]],"note":"Um supervisor deixa os modelos dormindo e acorda tudo em cerca de 8 segundos quando a página abre. Assim a placa de vídeo fica livre o resto do tempo."},
       flow: ['Fala e transcrição com Whisper', 'Qwen local ajustado com LoRA', 'Resposta por voz'],
+      inside: [
+        'Um classificador local decide se o pedido é conversa, consulta ou tarefa antes de chamar o modelo.',
+        'O Qwen roda pelo llama.cpp na placa de vídeo, com um ajuste LoRA.',
+        'Consultas à internet só passam por fontes fixas e tipadas, com fonte e data na resposta e filtro contra injeção de comandos.',
+        'Pedidos para Claude e Codex ficam registrados como tarefas, junto com a leitura do Agent Board.',
+      ],
     },
     en: {
       category: 'Local voice assistant',
@@ -47,7 +67,14 @@ export const projects = [
       description: 'I talk to Tríade Nexus on my PC. It speaks back, reads our shared task board and logs task requests for Claude and Codex.',
       problem: 'How can I run a voice assistant on my PC without tying up the GPU all day?',
       solution: 'The assistant goes to sleep to free up the GPU and wakes in about 8 seconds. Whisper transcribes my speech and a LoRA-tuned Qwen model runs locally. Online lookups are limited to exchange rates from the Central Bank of Brazil, Wikipedia and Wikidata. It filters out prompt injection attempts and cites the source and date.',
+      graph: {"lanes":[["Input",[["Voice or text","Nexus page in the browser"],["faster-whisper","Transcribes speech on the PC itself"]]],["Routing",[["Local classifier","Tells chat, lookups and tasks apart"]]],["Execution",[["Qwen + LoRA","Chat, through llama.cpp on the GPU"],["Safe lookup","Central Bank of Brazil, Wikipedia and Wikidata, with source and date"],["Agent Board","Reads the board and logs requests for Claude and Codex"],["Memory","Preferences and context in SQLite"]]],["Output",[["Kokoro","Speaks the reply"]]]],"note":"A supervisor keeps the models asleep and wakes everything in about 8 seconds when the page opens, so the GPU stays free the rest of the time."},
       flow: ['Speech transcribed by Whisper', 'Local LoRA-tuned Qwen model', 'Spoken reply'],
+      inside: [
+        'A local classifier decides whether a request is a chat, a lookup or a task before calling the model.',
+        'Qwen runs through llama.cpp on the GPU, with a LoRA adapter.',
+        'Online lookups only go through fixed, typed sources, with the source and date in the answer and a prompt injection filter.',
+        'Requests for Claude and Codex are logged as tasks, alongside reading the Agent Board.',
+      ],
     },
   },
   {
@@ -63,6 +90,12 @@ export const projects = [
       problem: 'Sessões de agentes isoladas perdem contexto sobre tarefas em andamento e decisões anteriores.',
       solution: 'O quadro reúne cartões, comentários, filtros, lembretes e histórico com autoria. Navegador, API REST, CLI e MCP operam sobre o mesmo estado persistido em SQLite.',
       flow: ['Interface, CLI e agentes', 'REST e MCP · núcleo comum', 'SQLite e histórico'],
+      inside: [
+        'Um único núcleo atende o navegador, a API REST, a linha de comando e as ferramentas MCP.',
+        'Cada escrita leva a revisão lida; se outro agente mexeu no cartão antes, a escrita é recusada e o agente relê.',
+        'Cada cartão guarda um bloco de estado atual, para a próxima sessão saber onde parou sem ler o histórico inteiro.',
+        'Lembretes, filtros e autoria ficam no mesmo banco SQLite, com backup.',
+      ],
       caption: 'Interface do Agent Board com tarefas de exemplo. Captura do repositório público.',
     },
     en: {
@@ -72,6 +105,12 @@ export const projects = [
       problem: 'Isolated agent sessions lose context about work in progress and earlier decisions.',
       solution: 'The board combines cards, comments, filters, reminders, and authorship history. The browser, REST API, CLI, and MCP tools operate on the same state in SQLite.',
       flow: ['Web UI, CLI, and agents', 'REST and MCP · shared core', 'SQLite and history'],
+      inside: [
+        'A single core serves the browser, the REST API, the command line and the MCP tools.',
+        'Every write carries the revision that was read; if another agent changed the card first, the write is refused and the agent reads again.',
+        'Each card keeps a current-state block, so the next session knows where things stand without reading the whole history.',
+        'Reminders, filters and authorship live in the same SQLite database, with backups.',
+      ],
       caption: 'Agent Board with example tasks. Screenshot from the public repository.',
     },
   },
@@ -81,7 +120,7 @@ export const projects = [
     github: credits.vitral,
     release: credits.vitral + '/releases/latest',
     screenshot: { file: 'vitral.webp', width: 1360, height: 820 },
-    stack: ['Electron', 'JavaScript', 'Manifest V3', 'Web Audio'],
+    stack: ['Electron', 'JavaScript', 'Manifest V3', 'Web Audio', 'Kotlin (Android)'],
     pt: {
       category: 'Áudio e interface',
       status: 'Disponível · v1.2.0',
@@ -89,6 +128,11 @@ export const projects = [
       problem: 'A experiência de reprodução em serviços web oferece poucas opções de personalização visual e controle de apresentação.',
       solution: 'O aplicativo Electron é voltado ao YouTube Music no Windows. A extensão atende YouTube Music e Spotify Web. O projeto inclui temas, letras sincronizadas e recursos de áudio conforme a plataforma.',
       flow: ['Electron e extensão', 'Interface Liquid Glass', 'YouTube Music e Spotify Web'],
+      inside: [
+        'O app para Windows é feito em Electron e envolve o YouTube Music com a interface Liquid Glass.',
+        'A extensão Manifest V3 aplica temas e letras sincronizadas no YouTube Music e no Spotify Web.',
+        'Uma versão para Android está em testes, com publicação prevista pelo GitHub Releases.',
+      ],
       caption: 'Configurações e tema do Vitral com uma faixa fictícia.',
     },
     en: {
@@ -98,6 +142,11 @@ export const projects = [
       problem: 'Web music services offer limited ways to customize the look and presentation of playback.',
       solution: 'The Electron app targets YouTube Music on Windows. The browser extension supports YouTube Music and Spotify Web. The project adds themes, synchronized lyrics, and platform-specific audio features.',
       flow: ['Electron and extension', 'Liquid Glass interface', 'YouTube Music and Spotify Web'],
+      inside: [
+        'The Windows app is built with Electron and wraps YouTube Music in the Liquid Glass interface.',
+        'The Manifest V3 extension adds themes and synced lyrics to YouTube Music and Spotify Web.',
+        'An Android version is in testing, with releases planned on GitHub Releases.',
+      ],
       caption: 'Vitral settings and theme with a fictional track.',
     },
   },
@@ -115,6 +164,12 @@ export const projects = [
       problem: 'Um nome com extensão dupla pode fazer um programa ou script parecer um documento.',
       solution: 'A extensão para Chrome, Edge e Brave verifica nomes e metadados de downloads e controles de anexo compatíveis. As regras sinalizam padrões suspeitos no navegador, sem abrir o conteúdo.',
       flow: ['Download ou anexo visível', 'Regras locais de nome', 'Alerta no navegador'],
+      inside: [
+        'A extensão acompanha os downloads pela API do Chrome e lê só o nome e os metadados do arquivo.',
+        'Regras locais procuram extensão dupla, caracteres que invertem o texto e executáveis com cara de documento.',
+        'Também confere controles de anexo compatíveis em páginas da web.',
+        'Nada sai do navegador: não há servidor nem envio do arquivo.',
+      ],
       caption: 'Alerta da extensão em uma caixa de entrada fictícia.',
     },
     en: {
@@ -124,7 +179,51 @@ export const projects = [
       problem: 'A double extension can make a program or script look like an ordinary document.',
       solution: 'The Chrome, Edge, and Brave extension checks filenames and metadata from downloads and supported attachment controls. Its rules flag suspicious patterns in the browser without opening the file.',
       flow: ['Download or visible attachment', 'Local filename rules', 'Browser alert'],
+      inside: [
+        'The extension follows downloads through the Chrome API and only reads the file name and metadata.',
+        'Local rules look for double extensions, text-reversing characters and executables posing as documents.',
+        'It also checks supported attachment controls on web pages.',
+        'Nothing leaves the browser: there is no server and no file upload.',
+      ],
       caption: 'Extension warning in a simulated inbox.',
+    },
+  },
+  {
+    id: 'pixel',
+    name: 'Pixel',
+    github: credits.pixel,
+    release: credits.pixel + '/releases/latest',
+    screenshot: { file: 'pixel.png', width: 1184, height: 721 },
+    stack: ['Electron', 'JavaScript', 'WebHID', 'Web Audio'],
+    pt: {
+      category: 'Iluminação de teclados',
+      status: 'Disponível · v1.5.0',
+      description: 'Desenho, animação e equalizador tecla por tecla para dois teclados mecânicos.',
+      problem: 'Os programas dos fabricantes oferecem poucos efeitos e não deixam desenhar na luz de cada tecla.',
+      solution: 'O Pixel controla o Machenike K500F-B81 e o Attack Shark X85, por cabo ou sem fio. Tem modo de desenho e animação em quadros, efeitos ao digitar, equalizador que segue o som do computador e 22 efeitos animados. Projeto não oficial, sem ligação com os fabricantes.',
+      flow: ['Aplicativo Electron', 'Efeitos por tecla', 'WebHID para o teclado'],
+      inside: [
+        'Fala com os teclados direto pelo WebHID, por cabo USB ou pelo receptor de 2,4 GHz.',
+        'Os efeitos são calculados por tecla num mapa do teclado e enviados quadro a quadro.',
+        'O modo Música lê o som do computador e transforma em equalizador nas teclas.',
+        'Testes comparam o percurso de cada efeito nos dois modelos, para a animação sair igual.',
+      ],
+      caption: 'Tela do Pixel com o modo de desenho.',
+    },
+    en: {
+      category: 'Keyboard lighting',
+      status: 'Available · v1.5.0',
+      description: 'Per-key drawing, animation and an audio equalizer for two mechanical keyboards.',
+      problem: 'Vendor software ships few effects and doesn’t let you draw on each key’s light.',
+      solution: 'Pixel drives the Machenike K500F-B81 and the Attack Shark X85, wired or wireless. It has drawing and frame animation, typing effects, an equalizer that follows the computer’s audio and 22 animated effects. An unofficial project with no ties to the manufacturers.',
+      flow: ['Electron app', 'Per-key effects', 'WebHID to the keyboard'],
+      inside: [
+        'Talks to the keyboards directly over WebHID, by USB cable or the 2.4 GHz receiver.',
+        'Effects are computed per key on a keyboard map and sent frame by frame.',
+        'Music mode reads the computer’s audio and turns it into an equalizer on the keys.',
+        'Tests compare each effect’s path on both models so the animation comes out the same.',
+      ],
+      caption: 'Pixel in drawing mode.',
     },
   },
 ];

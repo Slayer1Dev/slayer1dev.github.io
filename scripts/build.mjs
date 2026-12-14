@@ -20,14 +20,14 @@ const copy = {
     projects: 'Projetos', about: 'Sobre', stack: 'Competências', credentials: 'Certificações', contact: 'Contato',
     pause: 'Pausar animações', resume: 'Retomar animações',
     view: 'Ver projetos', selected: 'Projetos que desenvolvi',
-    trajectory: 'Minha trajetória', education: 'Formação', terminal: 'Terminal do portfólio',
+    education: 'Formação', terminal: 'Terminal do portfólio',
     command: 'Comando', execute: 'Executar', suggest: 'Comandos disponíveis', clear: 'Limpar terminal',
     unknown: 'Comando desconhecido. Digite help para ver os comandos.',
     available: 'Comandos: whoami, skills, projects, certifications, help e clear.',
     contactTitle: 'Tem uma pergunta?',
     contactText: 'Se quiser saber como fiz um projeto ou conversar sobre uma automação, me escreva.',
     contactAction: 'Abrir formulário', next: 'Próximo projeto', all: 'Todos os projetos',
-    problem: 'O problema', solution: 'A solução', architecture: 'Arquitetura simplificada',
+    problem: 'O problema', solution: 'A solução', architecture: 'Arquitetura simplificada', inside: 'Por dentro', stackUsed: 'Stack utilizada', graph: 'Como o Nexus funciona',
     release: 'Ver versões', screenshot: 'Interface', footer: 'São Paulo, Brasil',
   },
   en: {
@@ -35,14 +35,14 @@ const copy = {
     projects: 'Projects', about: 'About', stack: 'Skills', credentials: 'Certifications', contact: 'Contact',
     pause: 'Pause animations', resume: 'Resume animations',
     view: 'View projects', selected: 'Projects I’ve built',
-    trajectory: 'My background', education: 'Education', terminal: 'Portfolio terminal',
+    education: 'Education', terminal: 'Portfolio terminal',
     command: 'Command', execute: 'Run', suggest: 'Available commands', clear: 'Clear terminal',
     unknown: 'Unknown command. Enter help to see the available commands.',
     available: 'Commands: whoami, skills, projects, certifications, help and clear.',
     contactTitle: 'Have a question?',
     contactText: 'Send me a note if you’re curious about how I built something or want to talk about automating a task.',
     contactAction: 'Open contact form', next: 'Next project', all: 'All projects',
-    problem: 'The problem', solution: 'The solution', architecture: 'Architecture overview',
+    problem: 'The problem', solution: 'The solution', architecture: 'Architecture overview', inside: 'Under the hood', stackUsed: 'Tech stack', graph: 'How Nexus works',
     release: 'View releases', screenshot: 'Interface', footer: 'São Paulo, Brazil',
   },
 };
@@ -207,7 +207,6 @@ function homePage(lang) {
     <section class="panel about-panel" id="sobre"><div class="panel-icon">${icon('layers')}</div><h2>${t.about}</h2>${entries.bio.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}</section>
     <section class="panel stack-panel" id="stack"><div class="panel-icon">${icon('terminal')}</div><h2>${t.stack}</h2>
       ${entries.skills.map(([area, items]) => `<h3>${escape(area)}</h3>${tags(items)}`).join('')}</section>
-    <section class="panel track-panel"><h2>${t.trajectory}</h2><ol class="track">${entries.track.map(([title, body]) => `<li><h3>${escape(title)}</h3><p>${escape(body)}</p></li>`).join('')}</ol></section>
     ${entries.education.length ? `<section class="panel education-panel"><h2>${t.education}</h2><ul class="education">${entries.education.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>` : ''}
     <section class="panel credential-panel" id="certificacoes"><div class="panel-icon">${icon('award')}</div><h2>${t.credentials}</h2>
       <ul class="certifications">${certifications.map((item) => {
@@ -221,6 +220,11 @@ function homePage(lang) {
   <section class="frame section" id="contato"><div class="contact-panel"><div><p class="category">${t.contact}</p><h2>${t.contactTitle}</h2><p>${t.contactText}</p></div><a class="button primary" href="${profile.contact}" target="_blank" rel="noopener noreferrer">${icon('mail')}${t.contactAction}${icon('up')}</a></div></section>`);
 }
 
+function graphPanel(t, graph) {
+  const lanes = graph.lanes.map(([label, nodes]) => `<li class="graph-lane"><p class="graph-label">${escape(label)}</p><ul>${nodes.map(([name, text]) => `<li class="graph-node"><strong>${escape(name)}</strong><span>${escape(text)}</span></li>`).join('')}</ul></li>`).join('');
+  return `<section class="panel case-wide graph-panel"><h2>${t.graph}</h2><ol class="graph">${lanes}</ol><p class="graph-note">${escape(graph.note)}</p></section>`;
+}
+
 function detailPage(lang, project, index) {
   const t = copy[lang];
   const details = project[lang];
@@ -232,13 +236,15 @@ function detailPage(lang, project, index) {
       <div class="case-cover" aria-hidden="true">${projectArt(project.id)}</div>
       <div class="case-intro"><p class="category">${escape(details.category)}</p><h1>${escape(project.name)}</h1>
         <p>${escape(details.description)}</p><span class="project-status">${escape(details.status)}</span>
-        ${stack ? tags(stack) : ''}
         ${project.github || project.release ? `<div class="actions">${project.github ? external(project.github, 'GitHub', 'github') : ''}${project.release ? external(project.release, t.release) : ''}</div>` : ''}
       </div>
     </div>
     <div class="case-content">
       <section class="panel"><h2>${t.problem}</h2><p>${escape(details.problem)}</p></section>
       <section class="panel"><h2>${t.solution}</h2><p>${escape(details.solution)}</p></section>
+      ${stack ? `<section class="panel stack-used"><h2>${t.stackUsed}</h2>${tags(stack)}</section>` : ''}
+      ${details.inside ? `<section class="panel inside-panel"><h2>${t.inside}</h2><ul class="inside">${details.inside.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>` : ''}
+      ${details.graph ? graphPanel(t, details.graph) : ''}
       <section class="panel case-wide"><h2>${t.architecture}</h2><ol class="architecture">${details.flow.map((step) => `<li>${escape(step)}</li>`).join('')}</ol></section>
       ${project.screenshot ? `<section class="panel case-wide screenshot-panel"><h2>${t.screenshot}</h2><figure><img width="${project.screenshot.width}" height="${project.screenshot.height}" loading="lazy" decoding="async" src="/assets/projects/${project.screenshot.file}" alt="${escape(details.caption)}"><figcaption>${escape(details.caption)}</figcaption></figure></section>` : ''}
     </div>
